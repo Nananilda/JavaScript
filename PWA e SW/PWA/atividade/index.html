@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda Offline</title>
+
+  <!-- PWA: manifest, cor da barra e ícones -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>📅 Agenda Offline</h1>
+    <span id="status-rede" class="status" role="status">Verificando rede...</span>
+  </header>
+
+  <main>
+    <form id="form-tarefa" autocomplete="off">
+      <label for="texto-tarefa">Nova tarefa</label>
+      <div class="linha">
+        <input type="text" id="texto-tarefa" name="texto"
+               placeholder="Ex.: Entregar atividade de PWA" maxlength="120" required>
+        <button type="submit" class="btn btn-principal">Salvar Tarefa</button>
+      </div>
+    </form>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Minhas tarefas</h2>
+      <ul id="lista-tarefas" class="lista"></ul>
+      <p id="vazio" class="vazio">Nenhuma tarefa salva ainda.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+
+  <!-- Registro do Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then((reg) => console.log('[App] Service Worker registrado. Escopo:', reg.scope))
+          .catch((erro) => console.error('[App] Falha ao registrar o Service Worker:', erro));
+      });
+    } else {
+      console.warn('[App] Este navegador não suporta Service Worker.');
+    }
+  </script>
+</body>
+</html>

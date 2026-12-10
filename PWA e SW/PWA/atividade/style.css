@@ -1,0 +1,109 @@
+:root {
+  --cor-principal: #4f46e5;
+  --cor-principal-escura: #4338ca;
+  --cor-fundo: #f5f5ff;
+  --cor-card: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-suave: #6b7280;
+  --cor-borda: #e0e0f0;
+  --cor-ok: #15803d;
+  --cor-pendente: #b45309;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--cor-principal);
+  color: #fff;
+}
+
+.topo h1 { margin: 0; font-size: 1.3rem; }
+
+.status {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+.status.offline { background: #fde68a; color: #78350f; }
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+form {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+
+.linha { display: flex; gap: 8px; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+input[type="text"]:focus {
+  outline: 2px solid var(--cor-principal);
+  border-color: transparent;
+}
+
+.btn {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-principal { background: var(--cor-principal); color: #fff; font-weight: 600; }
+.btn-principal:hover { background: var(--cor-principal-escura); }
+.btn-lembrar { background: #eef2ff; color: var(--cor-principal-escura); }
+.btn-lembrar:hover { background: #e0e7ff; }
+.btn-excluir { background: transparent; color: var(--cor-suave); }
+.btn-excluir:hover { color: #b91c1c; }
+
+.mensagem { min-height: 1.2em; margin: 10px 2px; font-size: 0.9rem; color: var(--cor-suave); }
+
+h2 { font-size: 1.05rem; margin: 20px 0 10px; }
+
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.tarefa {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+.tarefa-texto { font-size: 1rem; word-break: break-word; }
+.tarefa-meta { display: flex; gap: 10px; align-items: center; font-size: 0.8rem; color: var(--cor-suave); }
+.selo { font-weight: 600; }
+.selo.ok { color: var(--cor-ok); }
+.selo.pendente { color: var(--cor-pendente); }
+.tarefa-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.vazio { color: var(--cor-suave); text-align: center; padding: 20px 0; }
+.vazio[hidden] { display: none; }
