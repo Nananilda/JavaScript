@@ -1,0 +1,133 @@
+/* Fonte principal: Roboto, hospedada no próprio site (pasta fonts/).
+   O navegador só descobre que precisa deste arquivo depois de baixar e ler este CSS. */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/roboto-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/roboto-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  --cafe: #6f4e37;
+  --cafe-escuro: #4a3223;
+  --creme: #fdf6ec;
+  --texto: #2b1d14;
+  --card: #ffffff;
+  --borda: #eadfce;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  background: var(--creme);
+  color: var(--texto);
+}
+
+/* Tema escuro (botão "Tema") */
+body.escuro {
+  --creme: #1e1611;
+  --texto: #f3e8da;
+  --card: #2b2019;
+  --borda: #43342a;
+}
+
+/* Títulos: Poppins (Google Fonts), com Roboto como reserva */
+h1, h2, h3, .logo {
+  font-family: 'Poppins', 'Roboto', Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a { color: var(--cafe); }
+body.escuro a { color: #e0b88f; }
+
+/* Topo */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--cafe-escuro);
+  color: #fff;
+}
+.logo { color: #fff; text-decoration: none; font-size: 1.3rem; margin-right: auto; }
+.topo nav { display: flex; gap: 16px; }
+.topo nav a { color: #f3e8da; text-decoration: none; padding: 4px 2px; }
+.topo nav a[aria-current="page"] { border-bottom: 2px solid #e0b88f; }
+.topo button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border: 1px solid #e0b88f;
+  background: transparent;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Página inicial */
+.hero {
+  padding: 72px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #8a5f43, #4a3223);
+  color: #fff;
+}
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0 0 12px; }
+.hero p { max-width: 560px; margin: 0 auto 24px; }
+
+.botao {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #e0b88f;
+  color: #2b1d14;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+}
+body.escuro .botao { color: #2b1d14; }
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+.cartao {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+}
+.cartao h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.cartao p { margin: 0; }
+
+/* Página "Saiba mais" */
+.conteudo { max-width: 720px; margin: 32px auto; padding: 0 24px; }
+.conteudo h1 { margin-top: 0; }
+.conteudo h2 { margin-top: 28px; font-size: 1.25rem; }
+.conteudo .botao { margin-top: 24px; }
+
+/* Rodapé */
+.rodape {
+  padding: 20px 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--borda);
+}
+.rodape p { margin: 4px 0; }
+.metricas { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; opacity: 0.85; }
