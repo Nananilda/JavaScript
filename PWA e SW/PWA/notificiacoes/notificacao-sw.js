@@ -1,8 +1,8 @@
 // Registrar o Service Worker
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js")
-    .then(() => console.log("Service Worker registrado!"))
-    .catch(err => console.error("Erro:", err));
+        .then(() => console.log("Service Worker registrado!"))
+        .catch(err => console.error("Erro:", err));
 }
 
 // Solicitar permissão

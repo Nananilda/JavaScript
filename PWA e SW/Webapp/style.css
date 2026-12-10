@@ -2,12 +2,16 @@ body {
     font-family: Arial, sans-serif;
     margin: 20px;
 }
-input, button {
+
+input,
+button {
     padding: 8px;
 }
-ul { 
+
+ul {
     margin-top: 15px;
 }
+
 li {
     margin: 5px 0;
 }
