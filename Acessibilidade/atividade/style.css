@@ -1,0 +1,113 @@
+:root {
+    --bg: #ffffff;
+    --text: #222222;
+    --green: #176b35;
+    --red: #b42318;
+    --link: #0645ad;
+    --focus: #ffbf47;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Foco visível na navegação por teclado */
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+/* Link para pular o conteúdo */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--focus);
+    color: #222;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* Banner */
+.banner {
+    background: #eeeeee;
+    border: 1px solid #777777;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+/* Cores com melhor contraste */
+.green {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.red {
+    color: var(--red);
+    font-weight: bold;
+}
+
+/* Texto legível */
+.tiny {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Legenda */
+.legend {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Indicadores visuais */
+.dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot.green {
+    background: var(--green);
+}
+
+.dot.red {
+    background: var(--red);
+}
+
+/* Link */
+.link {
+    color: var(--link);
+    font-weight: bold;
+    text-decoration: underline;
+    padding: 4px;
+}
+
+.link:hover {
+    color: #003078;
+}

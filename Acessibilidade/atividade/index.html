@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exemplo de Acessibilidade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Link para pular diretamente ao conteúdo -->
+    <a href="#conteudo-principal" class="skip-link">
+        Pular para o conteúdo
+    </a>
+    <h1>Acessibilidade adicionada ao site</h1>
+    <header class="banner">
+        <h2>Informações importantes</h2>
+        <p>
+            Itens em <span class="green">verde são recicláveis</span>,
+            enquanto itens em <span class="red">vermelho não devem ser descartados no lixo comum</span>.
+        </p>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+
+        <section aria-labelledby="titulo-info">
+            <h3 id="titulo-info">Informações do site</h3>
+
+            <p class="tiny">
+                Este parágrafo apresenta informações com tamanho de fonte
+                adequado e contraste para facilitar a leitura.
+            </p>
+        </section>
+
+        <section aria-labelledby="titulo-legenda">
+            <h3 id="titulo-legenda">Legenda</h3>
+
+            <ul class="legend">
+                <li>
+                    <span class="dot green" aria-hidden="true"></span>
+                    <span>Verde: papel, garrafa PET, latas de alumínio, vidro</span>
+                </li>
+
+                <li>
+                    <span class="dot red" aria-hidden="true"></span>
+                    <span>Vermelho: pilhas, baterias, lâmpadas, resíduos contaminados</span>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-label="Mais informações">
+            <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario" class="link">
+                Leia mais sobre acessibilidade
+            </a>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
